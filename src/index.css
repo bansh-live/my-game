@@ -1,0 +1,360 @@
+@import "@fontsource/orbitron/latin-500.css";
+@import "@fontsource/orbitron/latin-700.css";
+@import "@fontsource/orbitron/latin-900.css";
+@import "@fontsource/rajdhani/latin-500.css";
+@import "@fontsource/rajdhani/latin-600.css";
+@import "@fontsource/rajdhani/latin-700.css";
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Orbitron", "Eurostile", "Bank Gothic", "Segoe UI", system-ui, sans-serif;
+  --font-ui: "Rajdhani", "Segoe UI", system-ui, sans-serif;
+  --color-neon-cyan: #00f0ff;
+  --color-neon-magenta: #ff2bd6;
+  --color-neon-purple: #a24bff;
+  --color-neon-orange: #ff8a1e;
+  --color-ink: #05060f;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: #05060f;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  font-family: var(--font-ui);
+  color: #e8f4ff;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* ---------- scrolling areas (re-enable touch scrolling) ---------- */
+.scroll-y {
+  overflow-y: auto;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 240, 255, 0.5) transparent;
+}
+.scroll-x {
+  overflow-x: auto;
+  touch-action: pan-x;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 240, 255, 0.5) transparent;
+}
+
+/* ---------- panels ---------- */
+.glass {
+  position: relative;
+  background: linear-gradient(160deg, rgba(10, 14, 40, 0.82), rgba(8, 6, 24, 0.78));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 240, 255, 0.28);
+  box-shadow:
+    0 0 24px rgba(0, 240, 255, 0.12),
+    inset 0 0 30px rgba(162, 75, 255, 0.07);
+  clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+}
+.glass-soft {
+  background: rgba(8, 10, 30, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- buttons ---------- */
+.nr-btn {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #dff9ff;
+  padding: 0.85rem 1.6rem;
+  border: 1px solid rgba(0, 240, 255, 0.55);
+  background: linear-gradient(180deg, rgba(0, 240, 255, 0.12), rgba(0, 240, 255, 0.03));
+  clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  transition:
+    transform 0.15s ease,
+    filter 0.15s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.7);
+}
+.nr-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, rgba(0, 240, 255, 0.32), rgba(162, 75, 255, 0.18));
+  transform: translateY(-2px);
+  filter: brightness(1.2);
+}
+.nr-btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+}
+.nr-btn:disabled {
+  opacity: 0.4;
+  filter: grayscale(0.6);
+}
+.nr-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.nr-btn-primary {
+  color: #05060f;
+  border: none;
+  background: linear-gradient(100deg, #00f0ff 0%, #a24bff 55%, #ff2bd6 100%);
+  text-shadow: none;
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.45);
+  animation: btnPulse 2.4s ease-in-out infinite;
+}
+.nr-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(100deg, #5af6ff 0%, #c08bff 55%, #ff6fe6 100%);
+}
+.nr-btn-danger {
+  border-color: rgba(255, 42, 74, 0.7);
+  color: #ffd6dd;
+  text-shadow: 0 0 10px rgba(255, 42, 74, 0.8);
+  background: linear-gradient(180deg, rgba(255, 42, 74, 0.16), rgba(255, 42, 74, 0.03));
+}
+.nr-btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.72rem;
+}
+
+.gradient-text {
+  background-image: linear-gradient(90deg, var(--c1, #00f0ff), var(--c2, #ff2bd6));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ---------- logo ---------- */
+.logo-main {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  line-height: 0.95;
+  background: linear-gradient(95deg, #00f0ff 10%, #a24bff 55%, #ff2bd6 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 14px rgba(0, 240, 255, 0.55)) drop-shadow(0 0 32px rgba(255, 43, 214, 0.35));
+  animation: glitch 6s infinite;
+}
+.logo-year {
+  font-family: var(--font-display);
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 2px #ff8a1e;
+  text-shadow: 0 0 22px rgba(255, 138, 30, 0.75);
+  letter-spacing: 0.3em;
+}
+
+/* ---------- misc ---------- */
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0, rgba(0, 0, 0, 0.16) 1px, transparent 1px, transparent 3px);
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+}
+.vignette {
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(2, 2, 12, 0.75) 100%);
+}
+.hud-text {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-shadow:
+    0 0 12px rgba(0, 240, 255, 0.8),
+    0 2px 0 rgba(0, 0, 0, 0.6);
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+  touch-action: pan-y;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: #00f0ff;
+  box-shadow: 0 0 12px #00f0ff;
+  transform: rotate(45deg);
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: none;
+  border-radius: 0;
+  background: #00f0ff;
+  box-shadow: 0 0 12px #00f0ff;
+  cursor: pointer;
+}
+
+@keyframes btnPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 22px rgba(0, 240, 255, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(255, 43, 214, 0.6);
+  }
+}
+@keyframes glitch {
+  0%,
+  92%,
+  100% {
+    transform: translate(0);
+    filter: drop-shadow(0 0 14px rgba(0, 240, 255, 0.55)) drop-shadow(0 0 32px rgba(255, 43, 214, 0.35));
+  }
+  93% {
+    transform: translate(-3px, 1px) skewX(-4deg);
+    filter: drop-shadow(3px 0 0 rgba(255, 43, 214, 0.9)) drop-shadow(-3px 0 0 rgba(0, 240, 255, 0.9));
+  }
+  95% {
+    transform: translate(3px, -1px) skewX(3deg);
+    filter: drop-shadow(-3px 0 0 rgba(255, 43, 214, 0.9)) drop-shadow(3px 0 0 rgba(0, 240, 255, 0.9));
+  }
+  97% {
+    transform: translate(0);
+  }
+}
+@keyframes flashOut {
+  0% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  70% {
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes toastIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.92);
+  }
+  12% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes countPop {
+  0% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+}
+@keyframes recordShine {
+  0%,
+  100% {
+    filter: brightness(1) drop-shadow(0 0 8px rgba(255, 232, 58, 0.6));
+  }
+  50% {
+    filter: brightness(1.4) drop-shadow(0 0 22px rgba(255, 232, 58, 1));
+  }
+}
+@keyframes zoneIn {
+  0% {
+    opacity: 0;
+    letter-spacing: 0.7em;
+  }
+  20% {
+    opacity: 1;
+    letter-spacing: 0.3em;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.anim-fade-up {
+  animation: fadeUp 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.anim-fade-in {
+  animation: fadeIn 0.4s ease both;
+}
+.anim-pop {
+  animation: popIn 0.45s cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-main,
+  .nr-btn-primary {
+    animation: none;
+  }
+}
